@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SQL learning map</title>
+<meta name="claude:search" content="An interactive SQL course from basic to advanced, laid out as a metro map of 39 lessons. Each lesson explains one idea, runs a live example in an in-browser SQLite database, and checks practice queries, and two lessons hold interview theory questions with model answers. Includes an eight-week study plan, a reading list, and a dialect cheat sheet. Also called a SQL tutorial, SQL roadmap or SQL playground.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f2f3f5);--mute:light-dark(#555,#adb3bd);--rule:light-dark(#d9d9d9,#343a44);--code:light-dark(#f3f3f3,#1a1f28);--l1:light-dark(#e6261f,#ff5a50);--l2:light-dark(#0a5cff,#5c93ff);--l3:#ffb400;--l4:light-dark(#00a05a,#22c07a);--l5:light-dark(#d6307f,#ff6bab);--l6:light-dark(#008a9a,#2cc3d4);--l7:var(--ink);--blue:light-dark(#0a4fe0,#7aa7ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;font-weight:800;margin:0 0 .5em;text-wrap:balance}h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:19px}
+p,li{max-width:68ch}p{margin:0 0 1em}a{color:var(--blue)}
+code,pre,textarea{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.9em}code{background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:14px;border-radius:8px;line-height:1.5}pre code{background:none;padding:0;overflow-wrap:normal}pre,.scroll{overflow-x:auto}
+button{font:600 16px Figtree,system-ui,sans-serif;min-height:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:99px;background:none;color:var(--ink);cursor:pointer}button.go{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+table{border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:7px 18px 7px 0;border-bottom:1px solid var(--rule);vertical-align:top}th{font-weight:800}
+.band{max-width:1240px;margin:auto;padding:clamp(28px,4vw,56px) max(4vw,16px)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main id="home">
+<style>
+#map{position:relative;margin-top:22px}#map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#map a{position:absolute;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.2;font-weight:600;padding:30px 4px 4px;text-align:center}
+#map a:hover{text-decoration:underline}#map b{position:absolute;font-weight:800;font-size:17px;line-height:1.2;white-space:nowrap}
+#map.v a{text-align:left;padding:12px 8px 12px 34px;font-size:16px}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}.top p{margin:0}.top h1{margin-bottom:.25em}
+</style>
+<section class="band">
+<p id="up" hidden style="margin-bottom:14px"><a href="../index.html">All topics</a></p>
+<div class="top"><div><h1>SQL, from first query to query plans</h1><p>Ride the line in order. Every stop has an explanation, a live example and practice that checks your answer.</p></div>
+<div><p id="count" style="margin-bottom:8px"></p><button class="go" id="cont">Start with SELECT</button></div></div>
+<nav id="map" aria-label="Lessons"></nav>
+</section>
+
+<style>
+.plan{list-style:none;margin:0;padding:0;border-left:10px solid var(--ink)}.plan li{max-width:none;display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 20px;padding:14px 0 14px 22px;border-bottom:1px solid var(--rule)}.plan li:last-child{border:0}.plan b{font-weight:800}
+.p1{border-image:none}@media(max-width:600px){.plan li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="plan"><h2>Eight weeks at about an hour a day</h2>
+<p>Move faster if a stage feels easy. Don't skip practice: reading a query and writing one are separate skills.</p>
+<ol class="plan">
+<li><b>Week 1</b><span>Basics line: SELECT to CASE. Retype the examples instead of copying them.</span></li>
+<li><b>Week 2</b><span>Aggregates, GROUP BY and HAVING. Then the basic and aggregate sections of PostgreSQL Exercises.</span></li>
+<li><b>Week 3</b><span>Every join lesson. Before running a join, predict how many rows it returns.</span></li>
+<li><b>Week 4</b><span>Subqueries, CTEs, dates, text, JSON and pivots. Rewrite each subquery as a CTE and as a join.</span></li>
+<li><b>Week 5</b><span>Window functions. This is the area that interviews test most often after joins, so give it the full week.</span></li>
+<li><b>Week 6</b><span>The Building databases line, from table design to triggers. Install PostgreSQL and design tables for a project of your own.</span></li>
+<li><b>Week 7</b><span>Transactions, indexes, query plans and scaling. Read Use The Index, Luke and run <code>EXPLAIN ANALYZE</code> on your own tables.</span></li>
+<li><b>Week 8</b><span>The Interviews line: answer the theory questions aloud, then solve the classic and mixed problems. After that, two timed problems a day on LeetCode or DataLemur.</span></li>
+</ol></section>
+
+<style>.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:28px 48px}.cols ul{padding:0;margin:0;list-style:none}.cols li{padding:11px 0;border-bottom:1px solid var(--rule)}.cols li a,.cols li b{font-weight:600}</style>
+<section class="band" id="read"><h2>What to read, and when</h2><div class="cols">
+<div><h3>During the Basics and Combining lines</h3><ul>
+<li><a href="https://sqlbolt.com/">SQLBolt</a>: short browser lessons. A good second explanation of the same ideas.</li>
+<li><a href="https://selectstarsql.com/">Select Star SQL</a>: a free interactive book built around one real dataset.</li>
+<li><a href="https://pgexercises.com/">PostgreSQL Exercises</a>: graded problems with full written answers.</li>
+<li><b>Learning SQL</b>, Alan Beaulieu: the one beginner book to buy if you want paper.</li></ul></div>
+<div><h3>During Intermediate and Advanced</h3><ul>
+<li><a href="https://www.postgresql.org/docs/current/tutorial-window.html">PostgreSQL window function tutorial</a>: short and precise.</li>
+<li><b>SQL for Data Analysis</b>, Cathy Tanimura: cohorts, retention and time series in SQL.</li>
+<li><b>SQL Cookbook</b>, Anthony Molinaro and Robert de Graaf: look up a problem, get a pattern.</li>
+<li><a href="https://leetcode.com/studyplan/top-sql-50/">LeetCode SQL 50</a> and <a href="https://datalemur.com/">DataLemur</a>: interview problems.</li></ul></div>
+<div><h3>During the last three lines</h3><ul>
+<li><a href="https://use-the-index-luke.com/">Use The Index, Luke</a>: free, and the clearest text on indexing for developers.</li>
+<li><a href="https://www.postgresql.org/docs/current/using-explain.html">Using EXPLAIN</a>: how to read a PostgreSQL plan.</li>
+<li><b>SQL Antipatterns</b>, Bill Karwin: design mistakes and their fixes.</li>
+<li><b>Designing Data-Intensive Applications</b>, Martin Kleppmann: read after this course, for storage, replication and transactions.</li></ul></div>
+</div></section>
+
+<section class="band" id="dialects"><h2>The same job in three databases</h2>
+<p>Lessons here run on SQLite. Core SQL is the same everywhere; these are the differences you'll meet first.</p>
+<div class="scroll"><table><thead><tr><th>Job</th><th>SQLite</th><th>PostgreSQL</th><th>MySQL 8+</th></tr></thead><tbody id="dia"></tbody></table></div></section>
+</main>
+
+<main id="lesson" hidden>
+<style>
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:8px solid var(--line)}.bar div{max-width:1240px;margin:auto;padding:8px max(4vw,16px);display:flex;gap:12px;align-items:center}.bar a{font-weight:600;padding:10px 0;flex:none}
+select{font:600 16px Figtree,system-ui,sans-serif;height:44px;margin-left:auto;max-width:65%;background:var(--bg);color:var(--ink);border:2px solid var(--rule);border-radius:8px;padding:0 10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px}@media(max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+textarea{display:block;width:100%;font-size:16px;line-height:1.5;padding:14px;border:2px solid var(--rule);border-radius:8px;background:var(--code);color:var(--ink);resize:vertical;tab-size:2}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}.out{margin:12px 0 0}.out table{font-size:14px}.out i{color:var(--mute)}.out p{margin:8px 0 0}
+.msg{font-weight:600}.ok{color:light-dark(#00703f,#3ddc97)}.bad{color:light-dark(#c21811,#ff8078)}
+.slip{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:14px 0;margin:20px 0}.slip p{margin:0}
+.task{padding:22px 0;border-top:1px solid var(--rule)}.task label{display:block;font-weight:600;margin-bottom:10px;max-width:68ch}
+.nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:20px}summary{cursor:pointer;font-weight:600;padding:10px 0}#schema table{margin-bottom:16px;width:100%}
+.card{border-top:1px solid var(--rule);padding:6px 0 10px}.card summary{font-size:18px;padding:12px 0}.card.known summary{color:var(--mute)}.card p{margin-bottom:12px}
+.note{color:var(--mute);font-size:15px}ol.steps{padding-left:1.4em}
+</style>
+<div class="bar"><div><a href="#map">All lessons</a><select id="jump" aria-label="Go to lesson"></select></div></div>
+<article class="band" id="view"></article>
+<section class="band" style="padding-top:0"><details id="schema"><summary>Sample database: 6 tables in a small online shop</summary><div id="sch" class="cols"></div><p class="note">All people and figures in it are made up.</p></details></section>
+</main>
+
+<script>
+{
+const STAGES=['Basics','Combining tables','Intermediate queries','Advanced queries','Building databases','Speed and safety','Interviews'];
+const SEED=`
+CREATE TABLE customers(id INTEGER PRIMARY KEY,name TEXT NOT NULL,city TEXT NOT NULL,email TEXT,signup_date TEXT NOT NULL);
+CREATE TABLE products(id INTEGER PRIMARY KEY,name TEXT NOT NULL,category TEXT NOT NULL,price INTEGER NOT NULL);
+CREATE TABLE orders(id INTEGER PRIMARY KEY,customer_id INTEGER NOT NULL REFERENCES customers(id),order_date TEXT NOT NULL,status TEXT NOT NULL);
+CREATE TABLE order_items(order_id INTEGER NOT NULL REFERENCES orders(id),product_id INTEGER NOT NULL REFERENCES products(id),quantity INTEGER NOT NULL,unit_price INTEGER NOT NULL,PRIMARY KEY(order_id,product_id));
+CREATE TABLE employees(id INTEGER PRIMARY KEY,name TEXT NOT NULL,department TEXT NOT NULL,salary INTEGER NOT NULL,manager_id INTEGER REFERENCES employees(id),hire_date TEXT NOT NULL);
+CREATE TABLE logins(customer_id INTEGER NOT NULL REFERENCES customers(id),login_date TEXT NOT NULL,PRIMARY KEY(customer_id,login_date));
+INSERT INTO customers VALUES(1,'Ananya Ghosh','Kolkata','ananya@example.com','2025-11-03'),(2,'Rohan Mehta','Mumbai','rohan@example.com','2025-12-15'),(3,'Priya Nair','Kochi','priya@example.com','2026-01-08'),(4,'Arjun Das','Kolkata',NULL,'2026-01-20'),(5,'Sneha Reddy','Hyderabad','sneha@example.com','2026-02-11'),(6,'Vikram Singh','Delhi',NULL,'2026-02-27'),(7,'Meera Iyer','Bengaluru','meera@example.com','2026-03-14'),(8,'Kabir Khan','Mumbai','kabir@example.com','2026-04-02');
+INSERT INTO products VALUES(1,'Mechanical keyboard','Electronics',4500),(2,'Wireless mouse','Electronics',1200),(3,'USB-C hub','Electronics',2500),(4,'Desk lamp','Home',1800),(5,'Office chair','Home',9500),(6,'Notebook set','Stationery',350),(7,'Gel pens','Stationery',180),(8,'Whiteboard','Stationery',2200);
+INSERT INTO orders VALUES(1,1,'2026-01-12','delivered'),(2,2,'2026-01-18','delivered'),(3,3,'2026-01-25','delivered'),(4,1,'2026-02-03','delivered'),(5,4,'2026-02-14','cancelled'),(6,5,'2026-02-20','delivered'),(7,2,'2026-03-01','delivered'),(8,3,'2026-03-09','delivered'),(9,6,'2026-03-15','delivered'),(10,1,'2026-03-22','delivered'),(11,7,'2026-04-05','delivered'),(12,5,'2026-04-18','cancelled'),(13,2,'2026-05-02','delivered'),(14,7,'2026-05-19','delivered'),(15,1,'2026-06-07','shipped'),(16,3,'2026-06-21','shipped');
+INSERT INTO order_items VALUES(1,1,1,4500),(1,2,1,1200),(2,5,1,9500),(3,6,4,350),(3,7,2,180),(4,3,1,2500),(5,5,1,9500),(6,4,2,1800),(6,6,2,350),(7,2,2,1100),(7,3,1,2500),(8,1,1,4500),(9,5,2,9000),(10,4,1,1800),(10,7,5,180),(11,3,2,2400),(11,2,1,1200),(12,1,1,4500),(13,6,10,300),(14,4,1,1800),(14,1,1,4300),(15,5,1,9500),(16,2,1,1200),(16,7,3,180);
+INSERT INTO employees VALUES(1,'Leela Bose','Management',240000,NULL,'2019-04-01'),(2,'Dev Malhotra','Engineering',180000,1,'2020-06-15'),(3,'Farah Ali','Sales',150000,1,'2020-09-01'),(4,'Nikhil Rao','Engineering',120000,2,'2021-07-12'),(5,'Tara Sen','Engineering',120000,2,'2022-01-10'),(6,'Om Patil','Engineering',95000,4,'2023-08-21'),(7,'Ishita Roy','Sales',90000,3,'2022-03-05'),(8,'Jay Kulkarni','Sales',70000,3,'2024-02-19'),(9,'Zoya Shaikh','Support',60000,1,'2024-05-06');
+INSERT INTO logins VALUES(1,'2026-06-01'),(1,'2026-06-02'),(1,'2026-06-03'),(1,'2026-06-07'),(1,'2026-06-08'),(2,'2026-06-02'),(2,'2026-06-04'),(3,'2026-06-10'),(3,'2026-06-11'),(3,'2026-06-12'),(3,'2026-06-13');`;
+const PG='https://www.postgresql.org/docs/current/';
+// Lesson: id, stage, n(short name), t(title), b(body), ex(example), slip, q:[prompt, solution, hint, {ord,chk}], r:[label,url]
+const L=[
+{id:'select',s:0,n:'SELECT',t:'Ask for the columns you want',
+b:`<p>A database stores data in <b>tables</b>. Each row is one thing (a customer, an order) and each column is one fact about it. SQL is <b>declarative</b>: you describe the result, and the database works out how to fetch it.</p><p><code>SELECT</code> lists the columns and <code>FROM</code> names the table. You can compute new columns and name them with <code>AS</code>.</p><p>Keywords aren't case-sensitive. Text goes in single quotes; double quotes are for column and table names.</p>`,
+ex:`SELECT name, price, price * 1.18 AS price_with_tax\nFROM products;`,
+slip:`<code>SELECT *</code> is fine for looking around. In application code, name the columns: it sends less data, and your code won't break when someone adds or reorders a column.`,
+q:[['Show the name and city of every customer.','SELECT name, city FROM customers;','Two column names separated by a comma.'],['Show each employee\'s name and yearly pay. The salary column is monthly.','SELECT name, salary * 12 AS yearly_pay FROM employees;','You can do arithmetic on a column.']],r:['PostgreSQL: querying a table',PG+'tutorial-select.html']},
+{id:'where',s:0,n:'WHERE',t:'Keep only the rows that match',
+b:`<p><code>WHERE</code> tests each row and keeps those where the condition is true.</p><ul><li><code>=</code>, <code>&lt;&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> compare values</li><li><code>IN ('a','b')</code> matches any value in a list</li><li><code>BETWEEN 100 AND 500</code> includes both ends</li><li><code>LIKE 'A%'</code> matches a pattern: <code>%</code> is any text, <code>_</code> is one character</li></ul><p>Combine tests with <code>AND</code>, <code>OR</code> and <code>NOT</code>.</p>`,
+ex:`SELECT name, category, price\nFROM products\nWHERE (category = 'Electronics' OR category = 'Home')\n  AND price < 5000;`,
+slip:`<code>AND</code> binds tighter than <code>OR</code>. Remove the brackets in the example and <code>price &lt; 5000</code> applies only to Home, so the meaning changes silently. Always bracket mixed conditions.`,
+q:[['Show all columns of the customers who live in Kolkata or Mumbai.',"SELECT * FROM customers WHERE city IN ('Kolkata','Mumbai');",'IN is shorter than two OR tests.'],['Show the name and price of products that cost from 1000 to 3000.','SELECT name, price FROM products WHERE price BETWEEN 1000 AND 3000;','BETWEEN includes both ends.']],r:['PostgreSQL: pattern matching',PG+'functions-matching.html']},
+{id:'nulls',s:0,n:'NULL',t:'NULL means unknown, not empty',
+b:`<p><code>NULL</code> marks a missing value. Comparing anything with an unknown gives <i>unknown</i>, not true or false, and <code>WHERE</code> keeps only true. So <code>email = NULL</code> never matches anything.</p><p>Use <code>IS NULL</code> and <code>IS NOT NULL</code>. <code>COALESCE(a, b)</code> returns the first value that isn't NULL. <code>NULLIF(a, b)</code> returns NULL when the two are equal, which is handy for avoiding division by zero.</p>`,
+ex:`SELECT name,\n       COALESCE(email, 'no email on file') AS contact,\n       email = NULL  AS wrong_test,\n       email IS NULL AS right_test\nFROM customers;`,
+slip:`<code>WHERE city &lt;&gt; 'Delhi'</code> also drops rows where city is NULL. If you want them, add <code>OR city IS NULL</code>.`,
+q:[['Show the names of customers with no email.','SELECT name FROM customers WHERE email IS NULL;','Not = NULL.'],['Show each employee\'s name and manager_id, with 0 in place of a missing manager.','SELECT name, COALESCE(manager_id, 0) FROM employees;','COALESCE takes the column, then the fallback.']],r:['PostgreSQL: comparison and NULL',PG+'functions-comparison.html']},
+{id:'order-limit',s:0,n:'ORDER BY, LIMIT',t:'Sort, then take the top few',
+b:`<p>A table has no built-in order. Without <code>ORDER BY</code> the database may return rows in any order, and it can change between runs.</p><p>Sort by several columns by listing them: the second breaks ties in the first. <code>DESC</code> reverses one column. <code>LIMIT n OFFSET m</code> skips m rows, then returns n. <code>DISTINCT</code> removes duplicate result rows.</p>`,
+ex:`SELECT name, department, salary\nFROM employees\nORDER BY salary DESC, name\nLIMIT 5;`,
+slip:`Large <code>OFFSET</code> values are slow because the skipped rows are still read. For deep pages, remember the last key instead: <code>WHERE id &gt; 1000 ORDER BY id LIMIT 20</code>. This is called keyset pagination.`,
+q:[['Show the name and price of the 3 most expensive products, dearest first.','SELECT name, price FROM products ORDER BY price DESC LIMIT 3;','Sort descending, then limit.',{ord:1}],['List each city that has a customer, once, in alphabetical order.','SELECT DISTINCT city FROM customers ORDER BY city;','DISTINCT goes right after SELECT.',{ord:1}]],r:['PostgreSQL: sorting rows',PG+'queries-order.html']},
+{id:'case',s:0,n:'CASE',t:'Put if-then logic in a column',
+b:`<p><code>CASE</code> returns the value of the first <code>WHEN</code> that is true. Without a match it returns the <code>ELSE</code> value, or NULL if there is no <code>ELSE</code>.</p><p>It is an expression, so it works anywhere a value does: in <code>SELECT</code>, <code>ORDER BY</code>, and inside <code>SUM()</code>.</p>`,
+ex:`SELECT name, price,\n  CASE WHEN price >= 4000 THEN 'premium'\n       WHEN price >= 1000 THEN 'standard'\n       ELSE 'budget' END AS tier\nFROM products\nORDER BY price DESC;`,
+slip:`Order matters because the first match wins. Put <code>price &gt;= 1000</code> first and nothing is ever labelled premium.`,
+q:[["Show each order's id and a column that says 'open' when status is shipped, otherwise 'closed'.","SELECT id, CASE WHEN status='shipped' THEN 'open' ELSE 'closed' END FROM orders;",'One WHEN and one ELSE.'],['Show name and department of all employees with Engineering first, then the rest. Sort by name within each part.',"SELECT name, department FROM employees ORDER BY CASE WHEN department='Engineering' THEN 0 ELSE 1 END, name;",'Use CASE inside ORDER BY to produce 0 or 1.',{ord:1}]],r:['PostgreSQL: conditional expressions',PG+'functions-conditional.html']},
+
+{id:'aggregates',s:1,n:'Aggregates',t:'Turn many rows into one number',
+b:`<p><code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code> and <code>MAX</code> collapse a set of rows to a single value.</p><ul><li><code>COUNT(*)</code> counts rows</li><li><code>COUNT(email)</code> counts rows where email isn't NULL</li><li><code>COUNT(DISTINCT city)</code> counts different values</li></ul><p>Every aggregate except <code>COUNT(*)</code> ignores NULLs.</p>`,
+ex:`SELECT COUNT(*)              AS customers,\n       COUNT(email)          AS with_email,\n       COUNT(DISTINCT city)  AS cities\nFROM customers;`,
+slip:`<code>SUM</code> over no rows returns NULL, not 0. Wrap it: <code>COALESCE(SUM(x), 0)</code>. And in SQLite and PostgreSQL, dividing two integers drops the fraction, so write <code>1.0 * a / b</code>.`,
+q:[['Show the lowest, highest and average product price, in that order.','SELECT MIN(price), MAX(price), AVG(price) FROM products;','Three aggregates in one SELECT.'],['What is the total value of all order items (quantity times unit_price)?','SELECT SUM(quantity * unit_price) FROM order_items;','Multiply inside SUM.']],r:['PostgreSQL: aggregate functions',PG+'functions-aggregate.html']},
+{id:'group-by',s:1,n:'GROUP BY',t:'One result row per group',
+b:`<p><code>GROUP BY</code> puts rows with the same value together, then runs the aggregates once per group.</p><p>Every column in <code>SELECT</code> must be either in <code>GROUP BY</code> or inside an aggregate. Otherwise the database has many values and no rule for choosing one.</p><p>A conditional aggregate counts part of a group: <code>SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END)</code>.</p>`,
+ex:`SELECT department,\n       COUNT(*)    AS people,\n       AVG(salary) AS avg_salary\nFROM employees\nGROUP BY department\nORDER BY avg_salary DESC;`,
+slip:`PostgreSQL rejects a bare column that isn't grouped. SQLite accepts it and picks a value from some row, so the query runs and may be wrong.`,
+q:[['Show each product category with its number of products.','SELECT category, COUNT(*) FROM products GROUP BY category;','Group by the column you show.'],['For each customer_id in orders, show the total orders and the number cancelled.',"SELECT customer_id, COUNT(*), SUM(CASE WHEN status='cancelled' THEN 1 ELSE 0 END) FROM orders GROUP BY customer_id;",'Use a conditional SUM for the last column.']],r:['PostgreSQL: GROUP BY and HAVING',PG+'queries-table-expressions.html#QUERIES-GROUP']},
+{id:'having',s:1,n:'HAVING',t:'Filter groups, and the order a query runs in',
+b:`<p><code>WHERE</code> filters rows before grouping. <code>HAVING</code> filters groups afterwards, so only it can test an aggregate. You write a query in one order, but logically it runs in another:</p><ol class="steps"><li><code>FROM</code> and <code>JOIN</code>: gather rows</li><li><code>WHERE</code>: drop rows</li><li><code>GROUP BY</code>: form groups</li><li><code>HAVING</code>: drop groups</li><li><code>SELECT</code>: compute columns and window functions</li><li><code>DISTINCT</code>, then <code>ORDER BY</code></li><li><code>LIMIT</code></li></ol><p>This explains most beginner errors. In standard SQL an alias made in <code>SELECT</code> can't be used in <code>WHERE</code>, because <code>WHERE</code> has already run.</p>`,
+ex:`SELECT customer_id, COUNT(*) AS delivered\nFROM orders\nWHERE status = 'delivered'   -- rows first\nGROUP BY customer_id\nHAVING COUNT(*) >= 2         -- then groups\nORDER BY delivered DESC;`,
+slip:`If a condition doesn't need an aggregate, put it in <code>WHERE</code>. Filtering early means less data to group.`,
+q:[['Show departments with more than 2 employees, and their headcount.','SELECT department, COUNT(*) FROM employees GROUP BY department HAVING COUNT(*) > 2;','The condition is on COUNT, so it belongs in HAVING.'],['Show categories whose average price is above 2000, counting only products that cost at least 1000. Show category and average.','SELECT category, AVG(price) FROM products WHERE price >= 1000 GROUP BY category HAVING AVG(price) > 2000;','One condition is about rows, the other about groups.']],r:['PostgreSQL: table expressions',PG+'queries-table-expressions.html']},
+{id:'inner-join',s:1,n:'INNER JOIN',t:'Match rows across two tables',
+b:`<p>Data is split so each fact is stored once. <code>orders</code> holds only a <code>customer_id</code>; the name lives in <code>customers</code>. A join puts them back together.</p><p><code>JOIN ... ON</code> pairs every left row with every right row that meets the condition. Rows with no partner disappear. Chain joins to cross several tables, and use short aliases such as <code>o</code> and <code>c</code>.</p>`,
+ex:`SELECT o.id AS order_id, c.name AS customer,\n       p.name AS product, oi.quantity\nFROM orders o\nJOIN customers c    ON c.id = o.customer_id\nJOIN order_items oi ON oi.order_id = o.id\nJOIN products p     ON p.id = oi.product_id\nORDER BY o.id;`,
+slip:`A one-to-many join repeats the "one" side. Once orders are joined to items, <code>COUNT(*)</code> counts items. Use <code>COUNT(DISTINCT o.id)</code> for orders. This is called fan-out, and it's the usual cause of totals that are too high.`,
+q:[['Show each order id with the name of the customer who placed it.','SELECT o.id, c.name FROM orders o JOIN customers c ON c.id=o.customer_id;','Match orders.customer_id to customers.id.'],['Show revenue per product category (quantity times unit_price) for orders that were not cancelled. Show category and revenue.',"SELECT p.category, SUM(oi.quantity*oi.unit_price) FROM order_items oi JOIN orders o ON o.id=oi.order_id JOIN products p ON p.id=oi.product_id WHERE o.status<>'cancelled' GROUP BY p.category;",'You need order_items, orders and products.']],r:['PostgreSQL: joins between tables',PG+'tutorial-join.html']},
+{id:'outer-join',s:1,n:'LEFT JOIN',t:'Keep rows that have no match',
+b:`<p><code>LEFT JOIN</code> keeps every row of the left table and fills the right side with NULL when nothing matches. Use it for questions like "how many orders has <i>each</i> customer placed", where zero is a valid answer.</p><p>Adding <code>WHERE right.id IS NULL</code> leaves only the unmatched rows. That pattern is an <b>anti-join</b>.</p><p><code>FULL JOIN</code> keeps unmatched rows from both sides. <code>CROSS JOIN</code> pairs everything with everything.</p>`,
+ex:`SELECT c.name, COUNT(o.id) AS orders\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.id, c.name\nORDER BY orders DESC;`,
+slip:`A <code>WHERE</code> condition on the right table throws away the NULL rows and turns your left join into an inner join. Put it in <code>ON</code> instead: <code>ON o.customer_id = c.id AND o.status = 'delivered'</code>.`,
+q:[['Show the names of products that have never been ordered.','SELECT p.name FROM products p LEFT JOIN order_items oi ON oi.product_id=p.id WHERE oi.product_id IS NULL;','Left join, then look for NULL on the right.'],['Show every customer\'s name and number of delivered orders, including zeros.',"SELECT c.name, COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id=c.id AND o.status='delivered' GROUP BY c.id, c.name;",'The status test belongs in ON.']],r:['PostgreSQL: joined tables',PG+'queries-table-expressions.html#QUERIES-JOIN']},
+{id:'self-join',s:1,n:'Self joins',t:'Join a table to itself',
+b:`<p>When rows refer to other rows in the same table, use the table twice under two aliases. In <code>employees</code>, <code>manager_id</code> holds the <code>id</code> of another employee.</p><p>Self joins also compare pairs. Use <code>a.id &lt; b.id</code> so that each pair shows once and no row pairs with itself.</p>`,
+ex:`SELECT e.name AS employee, m.name AS manager\nFROM employees e\nLEFT JOIN employees m ON m.id = e.manager_id;`,
+slip:`An inner join here would drop the head of the company, whose <code>manager_id</code> is NULL.`,
+q:[['Show the names of employees who earn more than half of their manager\'s salary. Show employee name and manager name.','SELECT e.name, m.name FROM employees e JOIN employees m ON m.id=e.manager_id WHERE e.salary > m.salary/2.0;','Compare e.salary with m.salary / 2.0.'],['Show each pair of customers who live in the same city, once per pair. Put the one with the lower id first.','SELECT a.name, b.name FROM customers a JOIN customers b ON a.city=b.city AND a.id<b.id;','Join on city and on a.id < b.id.']],r:['PostgreSQL: joins between tables',PG+'tutorial-join.html']},
+{id:'set-operations',s:1,n:'UNION and sets',t:'Stack, overlap and subtract results',
+b:`<p>Joins add columns; set operations add rows. Both queries need the same number of columns with compatible types.</p><ul><li><code>UNION ALL</code>: stack both, keep duplicates</li><li><code>UNION</code>: stack and remove duplicates</li><li><code>INTERSECT</code>: rows in both</li><li><code>EXCEPT</code>: rows in the first only</li></ul>`,
+ex:`SELECT id FROM customers\nEXCEPT\nSELECT customer_id FROM orders;`,
+slip:`<code>UNION</code> has to find duplicates, which costs time, and it can hide real repeats. Use <code>UNION ALL</code> unless you want duplicates gone.`,
+q:[['Make one list of all customer names and employee names, keeping duplicates.','SELECT name FROM customers UNION ALL SELECT name FROM employees;','UNION ALL between two SELECTs.'],['Show customer_ids that appear in both orders and logins.','SELECT customer_id FROM orders INTERSECT SELECT customer_id FROM logins;','Which operation keeps rows found in both?']],r:['PostgreSQL: combining queries',PG+'queries-union.html']},
+
+{id:'subqueries',s:2,n:'Subqueries',t:'Use one query inside another',
+b:`<p>A subquery can stand in for a single value, a list, or a whole table.</p><ul><li><b>Scalar</b>: <code>price &gt; (SELECT AVG(price) FROM products)</code></li><li><b>List</b>: <code>id IN (SELECT customer_id FROM orders)</code></li><li><b>Table</b>: <code>FROM (SELECT ...) AS t</code></li></ul><p>A <b>correlated</b> subquery mentions the outer row, so logically it runs once per outer row. <code>EXISTS</code> is the common case: it's true if at least one matching row is found.</p>`,
+ex:`SELECT name, department, salary\nFROM employees e\nWHERE salary > (SELECT AVG(salary)\n                FROM employees\n                WHERE department = e.department);`,
+slip:`<code>NOT IN</code> returns no rows at all if the list contains a NULL. <code>NOT EXISTS</code> doesn't have this problem, so prefer it.`,
+q:[['Show name and price of products that cost more than the average product.','SELECT name, price FROM products WHERE price > (SELECT AVG(price) FROM products);','A scalar subquery in WHERE.'],['Using NOT EXISTS, show the names of customers who have never ordered.','SELECT name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id=c.id);','Correlate on o.customer_id = c.id.']],r:['PostgreSQL: subquery expressions',PG+'functions-subquery.html']},
+{id:'cte',s:2,n:'CTEs',t:'Name your steps with WITH',
+b:`<p>A <b>common table expression</b> is a named subquery written before the main one. It turns nested logic into steps you can read from top to bottom, and a later step can use an earlier one.</p><p>To debug a long query, change the last <code>SELECT</code> to read from one step at a time.</p>`,
+ex:`WITH order_totals AS (\n  SELECT order_id, SUM(quantity * unit_price) AS total\n  FROM order_items\n  GROUP BY order_id\n),\ncustomer_spend AS (\n  SELECT o.customer_id, SUM(t.total) AS spend\n  FROM orders o\n  JOIN order_totals t ON t.order_id = o.id\n  WHERE o.status <> 'cancelled'\n  GROUP BY o.customer_id\n)\nSELECT c.name, s.spend\nFROM customer_spend s\nJOIN customers c ON c.id = s.customer_id\nORDER BY s.spend DESC;`,
+slip:`A CTE exists for one statement only. It isn't always faster or slower than a subquery: PostgreSQL 12 and later usually merges a CTE that is used once into the main query.`,
+q:[['Show the average order value: total each order first, then average those totals. Include every order.','WITH t AS (SELECT order_id, SUM(quantity*unit_price) total FROM order_items GROUP BY order_id) SELECT AVG(total) FROM t;','You can\'t write AVG(SUM(x)) directly; use two steps.'],['Show order_id and total for orders worth more than the average order.','WITH t AS (SELECT order_id, SUM(quantity*unit_price) total FROM order_items GROUP BY order_id) SELECT order_id,total FROM t WHERE total>(SELECT AVG(total) FROM t);','Use the same CTE twice.']],r:['PostgreSQL: WITH queries',PG+'queries-with.html']},
+{id:'dates',s:2,n:'Dates',t:'Filter and group by time',
+b:`<p>Write dates as <code>'YYYY-MM-DD'</code>. To report by month, reduce each date to its month and group by that. Date functions differ more than anything else between databases.</p><ul><li>SQLite: <code>strftime('%Y-%m', d)</code>, <code>date(d, '+7 days')</code></li><li>PostgreSQL: <code>date_trunc('month', d)</code>, <code>d + INTERVAL '7 days'</code></li><li>MySQL: <code>DATE_FORMAT(d, '%Y-%m')</code>, <code>DATE_ADD(d, INTERVAL 7 DAY)</code></li></ul>`,
+ex:`SELECT strftime('%Y-%m', order_date) AS month,\n       COUNT(*) AS orders\nFROM orders\nGROUP BY month\nORDER BY month;`,
+slip:`For a range, use <code>d &gt;= '2026-03-01' AND d &lt; '2026-04-01'</code>. With timestamps, <code>BETWEEN ... AND '2026-03-31'</code> misses nearly all of the last day. This form can also use an index, while <code>strftime(d) = ...</code> usually can't.`,
+q:[['Show all columns of the orders placed in March 2026.',"SELECT * FROM orders WHERE order_date>='2026-03-01' AND order_date<'2026-04-01';",'Use a half-open range.'],["Show each customer's name and the days from signup to first order. Skip customers with no orders. In SQLite, julianday(a) - julianday(b) gives days.",'SELECT c.name, julianday(MIN(o.order_date))-julianday(c.signup_date) FROM customers c JOIN orders o ON o.customer_id=c.id GROUP BY c.id;','MIN(order_date) is the first order.']],r:['PostgreSQL: date and time functions',PG+'functions-datetime.html']},
+{id:'text',s:2,n:'Text',t:'Clean and reshape text',
+b:`<p>Real text is messy. The functions you'll use most:</p><ul><li><code>LOWER</code>, <code>UPPER</code>, <code>TRIM</code>: normalise before comparing</li><li><code>SUBSTR(s, start, length)</code>: counting starts at 1</li><li><code>REPLACE(s, from, to)</code> and <code>LENGTH(s)</code></li><li><code>a || b</code>: join text (MySQL uses <code>CONCAT</code>)</li></ul><p>To collapse a group into one string, use <code>GROUP_CONCAT</code> in SQLite and MySQL or <code>STRING_AGG</code> in PostgreSQL.</p>`,
+ex:`SELECT name,\n       UPPER(SUBSTR(name, 1, INSTR(name, ' ') - 1)) AS first_name,\n       SUBSTR(email, INSTR(email, '@') + 1)         AS domain\nFROM customers;`,
+slip:`Joining with a NULL gives NULL: <code>'Mail: ' || email</code> is NULL for customers with no email. Use <code>COALESCE</code> first.`,
+q:[["Show each customer as one column like: Ananya Ghosh (Kolkata)","SELECT name || ' (' || city || ')' FROM customers;",'Join four pieces with ||.'],['Show name and name length for products whose name contains "board", ignoring case.',"SELECT name, LENGTH(name) FROM products WHERE LOWER(name) LIKE '%board%';",'LOWER first, then LIKE with % on both sides.']],r:['PostgreSQL: string functions',PG+'functions-string.html']},
+{id:'json',s:2,n:'JSON',t:'Query JSON stored in a column',
+b:`<p>APIs and AI models return JSON, and databases can store it and query inside it. In PostgreSQL use the <code>JSONB</code> type: <code>data-&gt;'tags'</code> returns JSON and <code>data-&gt;&gt;'name'</code> returns text. SQLite has the same arrows, plus <code>json_extract(data, '$.name')</code>.</p><p>To turn an array into rows, use <code>json_each</code> in SQLite or <code>jsonb_array_elements</code> in PostgreSQL.</p>`,
+ex:`WITH events(id, data) AS (VALUES\n  (1, '{"user":"Ananya","score":0.91,"tags":["sql","python"]}'),\n  (2, '{"user":"Rohan","score":0.64,"tags":["sql"]}')\n)\nSELECT e.id, e.data ->> 'user' AS user_name,\n       e.data ->> 'score' AS score, t.value AS tag\nFROM events e, json_each(e.data, '$.tags') t;`,
+slip:`Don't put everything in JSON. A field you filter, join or constrain often should be a real column. In PostgreSQL <code>-&gt;&gt;</code> returns text, so cast numbers before comparing: <code>(data-&gt;&gt;'score')::numeric &gt; 0.8</code>.`,
+q:[["Return one value: the city inside this JSON text. '{\"name\":\"Meera\",\"address\":{\"city\":\"Bengaluru\"}}'","SELECT json_extract('{\"name\":\"Meera\",\"address\":{\"city\":\"Bengaluru\"}}', '$.address.city');","The path is $.address.city."]],r:['PostgreSQL: JSON functions',PG+'functions-json.html']},
+{id:'pivot',s:2,n:'Pivots',t:'Turn row values into columns',
+b:`<p>A report often needs one column per month or status. Group by the row label, then write one conditional aggregate for each column. This works in every database.</p><p>PostgreSQL and SQLite also accept <code>COUNT(*) FILTER (WHERE ...)</code>, which reads better.</p>`,
+ex:`SELECT p.category,\n  SUM(CASE WHEN o.order_date <  '2026-04-01' THEN oi.quantity ELSE 0 END) AS q1_units,\n  SUM(CASE WHEN o.order_date >= '2026-04-01' THEN oi.quantity ELSE 0 END) AS q2_units\nFROM order_items oi\nJOIN orders o   ON o.id = oi.order_id\nJOIN products p ON p.id = oi.product_id\nGROUP BY p.category;`,
+slip:`The columns are fixed when you write the query. If categories change often, return plain rows and pivot in pandas or your BI tool.`,
+q:[['Show one row with three columns: the number of delivered, shipped and cancelled orders.',"SELECT SUM(CASE WHEN status='delivered' THEN 1 ELSE 0 END),SUM(CASE WHEN status='shipped' THEN 1 ELSE 0 END),SUM(CASE WHEN status='cancelled' THEN 1 ELSE 0 END) FROM orders;",'No GROUP BY needed: the whole table is one group.']],r:['PostgreSQL: aggregate expressions',PG+'sql-expressions.html#SYNTAX-AGGREGATES']},
+
+{id:'window-rank',s:3,n:'Ranking',t:'Rank rows without losing them',
+b:`<p><code>GROUP BY</code> collapses rows. A <b>window function</b> computes across related rows and keeps every one. <code>OVER()</code> defines the window: <code>PARTITION BY</code> splits rows into groups and <code>ORDER BY</code> orders them inside each.</p><p>For salaries 120, 120, 95:</p><ul><li><code>ROW_NUMBER</code>: 1, 2, 3. Always unique</li><li><code>RANK</code>: 1, 1, 3. Ties share, then a gap</li><li><code>DENSE_RANK</code>: 1, 1, 2. Ties share, no gap</li></ul>`,
+ex:`SELECT name, department, salary,\n  ROW_NUMBER() OVER w AS row_num,\n  RANK()       OVER w AS rnk,\n  DENSE_RANK() OVER w AS dense\nFROM employees\nWINDOW w AS (PARTITION BY department ORDER BY salary DESC)\nORDER BY department, salary DESC;`,
+slip:`Window functions run after <code>WHERE</code>, so <code>WHERE rnk = 1</code> is an error. Compute the rank in a CTE, then filter outside it.`,
+q:[['Show name, price and price rank for all products, dearest as 1. Use RANK.','SELECT name, price, RANK() OVER(ORDER BY price DESC) FROM products;','No PARTITION BY: the whole table is one window.'],['Show department and name of the highest-paid employee in each department.','WITH r AS (SELECT department,name,RANK() OVER(PARTITION BY department ORDER BY salary DESC) k FROM employees) SELECT department,name FROM r WHERE k=1;','Rank in a CTE, filter outside.']],r:['PostgreSQL: window function tutorial',PG+'tutorial-window.html']},
+{id:'lag-lead',s:3,n:'LAG and LEAD',t:'Compare a row with its neighbour',
+b:`<p><code>LAG(x)</code> reads the previous row in the window and <code>LEAD(x)</code> the next. They answer "how much did it change" and "how long until the next one" without a self join.</p><p>The full form is <code>LAG(x, offset, default)</code>. At the edge of a window the result is NULL unless you give a default.</p>`,
+ex:`WITH monthly AS (\n  SELECT strftime('%Y-%m', o.order_date) AS month,\n         SUM(oi.quantity * oi.unit_price) AS revenue\n  FROM orders o JOIN order_items oi ON oi.order_id = o.id\n  WHERE o.status <> 'cancelled'\n  GROUP BY month\n)\nSELECT month, revenue,\n  revenue - LAG(revenue) OVER (ORDER BY month) AS change,\n  ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month))\n        / LAG(revenue) OVER (ORDER BY month), 1) AS pct\nFROM monthly;`,
+slip:`<code>LAG</code> means the previous <i>row</i>, not the previous month. If a month had no sales, it compares across the gap. Build a full calendar first (see Recursive CTEs).`,
+q:[["Show customer_id, order_date and that customer's previous order_date for every order.",'SELECT customer_id, order_date, LAG(order_date) OVER(PARTITION BY customer_id ORDER BY order_date) FROM orders;','Partition by customer, order by date.'],['Show customer_id and the longest gap in days between two of their orders in a row. Skip customers with one order.','WITH g AS (SELECT customer_id, julianday(order_date)-julianday(LAG(order_date) OVER(PARTITION BY customer_id ORDER BY order_date)) d FROM orders) SELECT customer_id, MAX(d) FROM g WHERE d IS NOT NULL GROUP BY customer_id;','Compute gaps in a CTE, then take MAX.']],r:['PostgreSQL: window functions',PG+'functions-window.html']},
+{id:'frames',s:3,n:'Running totals',t:'Running totals and moving averages',
+b:`<p>Any aggregate becomes a window function when you add <code>OVER</code>. With an <code>ORDER BY</code> it covers the first row up to the current one: a running total.</p><p>A <b>frame</b> sets the range exactly: <code>ROWS BETWEEN 2 PRECEDING AND CURRENT ROW</code> gives a three-row moving average. With an empty <code>OVER()</code> you get the grand total on every row, useful for shares.</p>`,
+ex:`WITH t AS (\n  SELECT o.id, o.order_date, SUM(oi.quantity * oi.unit_price) AS total\n  FROM orders o JOIN order_items oi ON oi.order_id = o.id\n  GROUP BY o.id, o.order_date\n)\nSELECT order_date, total,\n  SUM(total) OVER (ORDER BY order_date\n                   ROWS UNBOUNDED PRECEDING) AS running_total,\n  ROUND(AVG(total) OVER (ORDER BY order_date\n                   ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)) AS avg_last_3\nFROM t;`,
+slip:`The default frame is <code>RANGE</code>, which treats rows with equal sort values as one step, so ties all show the same running total. Write <code>ROWS</code> explicitly.`,
+q:[["Show name, salary and each employee's share of total pay as a percentage rounded to 1 decimal place.",'SELECT name, salary, ROUND(100.0*salary/SUM(salary) OVER(),1) FROM employees;','Divide by SUM(salary) OVER ().'],['Show hire_date, name and the running headcount in order of hire date.','SELECT hire_date, name, COUNT(*) OVER(ORDER BY hire_date ROWS UNBOUNDED PRECEDING) FROM employees;','COUNT(*) works as a window function too.']],r:['PostgreSQL: window function calls',PG+'sql-expressions.html#SYNTAX-WINDOW-FUNCTIONS']},
+{id:'top-n',s:3,n:'Top N, duplicates',t:'Top N per group and removing duplicates',
+b:`<p>Both problems use the same pattern: number the rows inside each group, then keep the low numbers.</p><ul><li><b>Top N</b>: partition by the group, order by the measure, keep <code>n &lt;= 3</code></li><li><b>Latest row</b>: order by date descending, keep <code>n = 1</code></li><li><b>Duplicates</b>: partition by the columns that should be unique, delete <code>n &gt; 1</code></li></ul>`,
+ex:`WITH ranked AS (\n  SELECT o.*,\n         ROW_NUMBER() OVER (PARTITION BY customer_id\n                            ORDER BY order_date DESC) AS n\n  FROM orders o\n)\nSELECT customer_id, id AS latest_order, order_date, status\nFROM ranked\nWHERE n = 1;`,
+slip:`Add a unique column to the sort, such as <code>ORDER BY order_date DESC, id DESC</code>. Otherwise tied rows can swap between runs.`,
+q:[['Show category, name and price of the 2 most expensive products in each category.','WITH r AS (SELECT category,name,price,ROW_NUMBER() OVER(PARTITION BY category ORDER BY price DESC) n FROM products) SELECT category,name,price FROM r WHERE n<=2;','ROW_NUMBER per category, then n <= 2.'],['Show the second-highest distinct salary in the company as one value.','WITH r AS (SELECT salary,DENSE_RANK() OVER(ORDER BY salary DESC) k FROM employees) SELECT DISTINCT salary FROM r WHERE k=2;','DENSE_RANK handles ties.']],r:['PostgreSQL: window functions',PG+'functions-window.html']},
+{id:'recursive',s:3,n:'Recursive CTEs',t:'Walk trees and generate series',
+b:`<p>A recursive CTE has two parts joined by <code>UNION ALL</code>: a starting query, and a step that refers to the CTE itself. The step repeats on the newest rows until it returns none.</p><p>Use it for org charts, category trees, bills of materials and missing calendar dates.</p>`,
+ex:`WITH RECURSIVE chart AS (\n  SELECT id, name, 0 AS level, name AS path\n  FROM employees WHERE manager_id IS NULL\n  UNION ALL\n  SELECT e.id, e.name, c.level + 1, c.path || ' > ' || e.name\n  FROM employees e JOIN chart c ON e.manager_id = c.id\n)\nSELECT level, path FROM chart ORDER BY path;`,
+slip:`Without a stopping condition the query runs forever. Here it would freeze this tab, so add a limit such as <code>WHERE n &lt; 100</code> while you experiment.`,
+q:[['Produce the numbers 1 to 10, one per row.','WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x+1 FROM n WHERE x<10) SELECT x FROM n;','Start with SELECT 1; the step adds 1 while x < 10.'],['Show the names of everyone who reports to Dev Malhotra (id 2), directly or through others. Leave Dev out.','WITH RECURSIVE t AS (SELECT id,name FROM employees WHERE manager_id=2 UNION ALL SELECT e.id,e.name FROM employees e JOIN t ON e.manager_id=t.id) SELECT name FROM t;','Start from manager_id = 2.']],r:['PostgreSQL: recursive queries',PG+'queries-with.html#QUERIES-WITH-RECURSIVE']},
+{id:'gaps-islands',s:3,n:'Gaps and islands',t:'Find streaks in a sequence',
+b:`<p>An <b>island</b> is a run of consecutive values, such as daily logins in a row. The trick: number the dates, then subtract that number of days from each date. Inside a streak both grow by one, so the difference stays constant. Group by it.</p><p>The same idea covers sessions, uptime periods and price runs.</p>`,
+ex:`WITH numbered AS (\n  SELECT customer_id, login_date,\n    date(login_date, '-' || ROW_NUMBER() OVER (\n      PARTITION BY customer_id ORDER BY login_date) || ' days') AS grp\n  FROM logins\n)\nSELECT customer_id, MIN(login_date) AS streak_start,\n       MAX(login_date) AS streak_end, COUNT(*) AS days\nFROM numbered\nGROUP BY customer_id, grp\nORDER BY customer_id, streak_start;`,
+slip:`This needs one row per day. If someone can log in twice in a day, select distinct dates first.`,
+q:[['Show customer_id and the length of their longest login streak.',"WITH n AS (SELECT customer_id, date(login_date,'-'||ROW_NUMBER() OVER(PARTITION BY customer_id ORDER BY login_date)||' days') g FROM logins), s AS (SELECT customer_id,COUNT(*) d FROM n GROUP BY customer_id,g) SELECT customer_id,MAX(d) FROM s GROUP BY customer_id;",'Count days per streak, then take MAX per customer.']],r:['PostgreSQL: window functions',PG+'functions-window.html']},
+
+{id:'table-design',s:4,n:'Table design',t:'Create tables that refuse bad data',
+b:`<p>Constraints are rules the database enforces no matter which program writes to it.</p><ul><li><code>PRIMARY KEY</code>: identifies each row, unique and not NULL</li><li><code>FOREIGN KEY</code>: the value must exist in another table</li><li><code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK (price &gt; 0)</code>, <code>DEFAULT</code></li></ul><p><b>Normalisation</b> means storing each fact once. First normal form: one value per cell, no lists. Second: every column depends on the whole key. Third: no column depends on another non-key column, so a customer's city belongs in <code>customers</code>, not <code>orders</code>.</p><p>A many-to-many relationship needs a table in the middle, as <code>order_items</code> does here.</p>`,
+ex:`CREATE TABLE coupons (\n  id         INTEGER PRIMARY KEY,\n  code       TEXT    NOT NULL UNIQUE,\n  percent    INTEGER NOT NULL CHECK (percent BETWEEN 1 AND 90),\n  product_id INTEGER REFERENCES products(id)\n);\nINSERT INTO coupons (code, percent) VALUES ('NEWYEAR', 20);\nSELECT * FROM coupons;\n-- Now change 20 to 200 and run again.`,
+slip:`<code>order_items.unit_price</code> looks like a duplicate of <code>products.price</code>, but it records the price on the day of sale. That's a different fact. Also, never store money as a floating-point type; use <code>NUMERIC</code> or whole paise.`,
+q:[['Create a table named reviews with: id as an INTEGER primary key; product_id as a required INTEGER that references products(id); rating as a required INTEGER from 1 to 5; and comment as optional TEXT.','CREATE TABLE reviews(id INTEGER PRIMARY KEY, product_id INTEGER NOT NULL REFERENCES products(id), rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5), comment TEXT);','NOT NULL for required, REFERENCES for the link, CHECK for the range.',{chk:`SELECT name,upper(type),"notnull" OR pk FROM pragma_table_info('reviews') UNION ALL SELECT "table","from",1 FROM pragma_foreign_key_list('reviews') UNION ALL SELECT 'check',instr(upper(sql),'CHECK')>0,1 FROM sqlite_master WHERE name='reviews'`}]],r:['PostgreSQL: constraints',PG+'ddl-constraints.html']},
+{id:'keys',s:4,n:'Keys',t:'Know the kinds of key',
+b:`<ul><li><b>Candidate key</b>: any minimal set of columns that identifies a row</li><li><b>Primary key</b>: the candidate you choose. One per table, never NULL</li><li><b>Unique key</b>: other values that mustn't repeat. Many per table, and NULL is usually allowed</li><li><b>Composite key</b>: made of several columns, like <code>(order_id, product_id)</code> in order_items</li><li><b>Foreign key</b>: points to a key in another table</li><li><b>Surrogate key</b>: an invented id. A <b>natural key</b> comes from the data, such as an email</li></ul><p>When a parent row is deleted, the foreign key decides what happens: <code>ON DELETE CASCADE</code> deletes the children, <code>SET NULL</code> unlinks them, and <code>RESTRICT</code> blocks the delete.</p>`,
+ex:`CREATE TABLE carts (\n  id          INTEGER PRIMARY KEY,\n  customer_id INTEGER UNIQUE REFERENCES customers(id) ON DELETE CASCADE\n);\nINSERT INTO carts VALUES (1, 8), (2, 1);\nDELETE FROM customers WHERE id = 8;  -- cart 1 goes too\nSELECT * FROM carts;`,
+slip:`A surrogate id doesn't stop duplicates. If emails must not repeat, you still need <code>UNIQUE</code> on email.`,
+q:[['Create a table named wishlist with required INTEGER columns customer_id and product_id. The two together are the primary key, and each references its own table.','CREATE TABLE wishlist(customer_id INTEGER NOT NULL REFERENCES customers(id), product_id INTEGER NOT NULL REFERENCES products(id), PRIMARY KEY(customer_id,product_id));','Put PRIMARY KEY (a, b) on its own line after the columns.',{chk:`SELECT name,"notnull",pk FROM pragma_table_info('wishlist') UNION ALL SELECT "table","from",1 FROM pragma_foreign_key_list('wishlist')`}]],r:['PostgreSQL: constraints',PG+'ddl-constraints.html']},
+{id:'writing-data',s:4,n:'Writing data',t:'Insert, update, delete and upsert',
+b:`<p><code>INSERT</code> adds rows, <code>UPDATE ... SET</code> changes them and <code>DELETE</code> removes them. Each can use a subquery.</p><p>An <b>upsert</b> inserts a row, or updates it if the key already exists: <code>INSERT ... ON CONFLICT (id) DO UPDATE</code>. MySQL writes <code>ON DUPLICATE KEY UPDATE</code>. Upserts make a data load safe to run twice.</p><p>Every run on this page starts from a fresh copy of the data, so experiment freely.</p>`,
+ex:`INSERT INTO products (id, name, category, price)\nVALUES (2, 'Wireless mouse', 'Electronics', 1100),\n       (9, 'Monitor arm',    'Home',        3200)\nON CONFLICT (id) DO UPDATE SET price = excluded.price;\n\nSELECT * FROM products;`,
+slip:`<code>UPDATE</code> or <code>DELETE</code> without <code>WHERE</code> hits every row. Write it as a <code>SELECT</code> first, check the rows, then change the first line.`,
+q:[['Raise the price of every Stationery product by 50.',"UPDATE products SET price=price+50 WHERE category='Stationery';",'UPDATE products SET ... WHERE ...',{chk:'SELECT * FROM products'}],['Delete the customers who have never placed an order.','DELETE FROM customers WHERE id NOT IN (SELECT customer_id FROM orders);','NOT IN or NOT EXISTS with orders.',{chk:'SELECT * FROM customers'}]],r:['PostgreSQL: INSERT and ON CONFLICT',PG+'sql-insert.html']},
+{id:'changing-tables',s:4,n:'ALTER, DROP',t:'Change or remove a table',
+b:`<p>SQL commands fall into groups, and interviewers like to ask for them:</p><ul><li><b>DDL</b>, structure: <code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></li><li><b>DML</b>, data: <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>. <code>SELECT</code> is often listed separately as <b>DQL</b></li><li><b>DCL</b>, permissions: <code>GRANT</code>, <code>REVOKE</code></li><li><b>TCL</b>, transactions: <code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></li></ul><p>Three ways to remove data:</p><ul><li><code>DELETE</code> removes chosen rows, and fires row triggers</li><li><code>TRUNCATE</code> empties the whole table quickly, with no <code>WHERE</code></li><li><code>DROP</code> removes the table itself</li></ul>`,
+ex:`ALTER TABLE customers ADD COLUMN phone TEXT;\nALTER TABLE customers RENAME COLUMN city TO home_city;\nSELECT * FROM customers LIMIT 2;\n\nDELETE FROM logins;                      -- table stays, now empty\nSELECT COUNT(*) AS rows_left FROM logins;\nDROP TABLE logins;                       -- table gone\nSELECT name FROM sqlite_master WHERE type = 'table';`,
+slip:`"TRUNCATE can't be rolled back" is only true in some databases. PostgreSQL and SQL Server can roll it back inside a transaction; MySQL and Oracle commit it at once. SQLite has no <code>TRUNCATE</code>; use <code>DELETE</code> without <code>WHERE</code>.`,
+q:[['Add a required INTEGER column named stock to products, with a default of 0.','ALTER TABLE products ADD COLUMN stock INTEGER NOT NULL DEFAULT 0;','Existing rows need a value, so NOT NULL needs a DEFAULT.',{chk:'SELECT id, stock FROM products'}]],r:['PostgreSQL: modifying tables',PG+'ddl-alter.html']},
+{id:'views-python',s:4,n:'Views, Python',t:'Reuse queries, and call them safely from Python',
+b:`<p>A <b>view</b> is a saved query you can select from like a table. It stores no data. A <b>materialized view</b> (PostgreSQL) stores the result and needs refreshing, which suits slow reports.</p><p>From Python, always pass values as <b>parameters</b>. Building SQL with an f-string lets a user's input become code, which is called SQL injection.</p><pre><code># Wrong: name = "' OR '1'='1" returns every customer
+cur.execute(f"SELECT * FROM customers WHERE name = '{name}'")
+
+# Right: the driver sends the value separately
+cur.execute("SELECT * FROM customers WHERE name = %s", (name,))  # psycopg
+cur.execute("SELECT * FROM customers WHERE name = ?", (name,))   # sqlite3</code></pre><p>Run the example to see what the wrong version sends.</p>`,
+ex:`SELECT id, name, email FROM customers\nWHERE name = '' OR '1'='1';`,
+slip:`Parameters stand for values, never for table or column names. If a user picks the sort column, check it against a fixed list in your code.`,
+q:[['Create a view named order_totals with columns order_id and total (quantity times unit_price, summed per order).','CREATE VIEW order_totals AS SELECT order_id, SUM(quantity*unit_price) AS total FROM order_items GROUP BY order_id;','CREATE VIEW name AS SELECT ...',{chk:'SELECT order_id,total FROM order_totals'}]],r:['PostgreSQL: CREATE VIEW',PG+'sql-createview.html']},
+{id:'orm',s:4,n:'ORMs',t:'Let Python objects write the SQL',
+b:`<p>An <b>ORM</b> (object-relational mapper) is a library that links database tables to classes in your code. A table becomes a class, a row becomes an object, and a column becomes an attribute. You work with objects, and the ORM writes and runs the SQL.</p><p>In Python the main ones are <b>SQLAlchemy</b>, common with FastAPI, and the <b>Django ORM</b>. In SQLAlchemy 2, two of our tables look like this:</p><pre><code>class Customer(Base):
+    __tablename__ = "customers"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str]
+    city: Mapped[str]
+    orders: Mapped[list["Order"]] = relationship(
+        back_populates="customer")
+
+class Order(Base):
+    __tablename__ = "orders"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    customer_id: Mapped[int] = mapped_column(
+        ForeignKey("customers.id"))
+    status: Mapped[str]
+    customer: Mapped["Customer"] = relationship(
+        back_populates="orders")</code></pre><p>Then reading and writing look like Python:</p><pre><code># SELECT ... FROM customers WHERE city = 'Kolkata'
+stmt = select(Customer).where(Customer.city == "Kolkata")
+people = session.scalars(stmt).all()
+
+people[0].city = "Mumbai"   # becomes an UPDATE
+session.commit()            # COMMIT</code></pre><h3>What you gain</h3><ul><li>Less repeated code for simple reads and writes</li><li>Values are sent as parameters, which prevents most SQL injection</li><li>Easier to move between databases</li><li>Migration tools, such as Alembic, that track table changes</li></ul><h3>What it costs</h3><ul><li>Slow queries can hide behind innocent-looking code</li><li>Reports with windows and CTEs are often clearer in plain SQL</li><li>You still need SQL to see what went wrong</li></ul><p>A sensible rule: use the ORM for everyday create, read, update and delete work, and write SQL for reports and heavy queries. Most projects use both.</p>`,
+ex:`-- What a loop over customer.orders can send (the N+1 problem)\nSELECT id, name FROM customers;                    -- 1 query\nSELECT id, status FROM orders WHERE customer_id = 1; -- then one\nSELECT id, status FROM orders WHERE customer_id = 2; -- per customer\n-- ... 8 customers, so 9 queries in total\n\n-- What you wanted: one query\nSELECT c.name, o.id AS order_id, o.status\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nORDER BY c.id, o.id;`,
+slip:`By default SQLAlchemy loads related rows only when you touch them, so a loop over <code>customer.orders</code> runs one query per customer. Load them up front with <code>select(Customer).options(selectinload(Customer.orders))</code>. While developing, set <code>echo=True</code> in <code>create_engine</code> to print every query it runs.`,
+q:[['Write the SQL for this SQLAlchemy code: select(Customer.name).where(Customer.city == "Kolkata").order_by(Customer.name)',"SELECT name FROM customers WHERE city='Kolkata' ORDER BY name;",'Each method matches one SQL clause.',{ord:1}],['This loop runs one query per customer: for c in customers: print(c.name, len(c.orders)). Write one SQL query that returns the same name and count, including customers with no orders.','SELECT c.name, COUNT(o.id) FROM customers c LEFT JOIN orders o ON o.customer_id=c.id GROUP BY c.id, c.name;','LEFT JOIN, then COUNT a column from orders.']],r:['SQLAlchemy: ORM quick start','https://docs.sqlalchemy.org/en/20/orm/quickstart.html']},
+{id:'triggers',s:4,n:'Triggers, procedures',t:'Code that lives in the database',
+b:`<ul><li><b>Trigger</b>: runs by itself before or after an insert, update or delete. Good for audit logs</li><li><b>Function</b>: returns a value and can be used inside a query</li><li><b>Stored procedure</b>: run with <code>CALL</code>. It may do several steps, and in many databases can commit</li></ul><p>SQLite has triggers only. In PostgreSQL a function looks like this:</p><pre><code>CREATE FUNCTION with_tax(p NUMERIC) RETURNS NUMERIC
+LANGUAGE sql AS $$ SELECT p * 1.18 $$;
+
+SELECT name, with_tax(price) FROM products;</code></pre><p>In a trigger, <code>OLD</code> is the row before the change and <code>NEW</code> is the row after.</p>`,
+ex:`CREATE TABLE price_log (product_id INTEGER, old_price INTEGER, new_price INTEGER);\n\nCREATE TRIGGER log_price AFTER UPDATE OF price ON products\nWHEN OLD.price <> NEW.price\nBEGIN\n  INSERT INTO price_log VALUES (OLD.id, OLD.price, NEW.price);\nEND;\n\nUPDATE products SET price = price + 100 WHERE category = 'Home';\nSELECT * FROM price_log;`,
+slip:`Triggers are invisible to whoever writes the <code>UPDATE</code>, so bugs in them are hard to find. Keep them small, and keep business rules in application code unless every writer must obey them.`,
+q:[["Create a trigger named block_delete that runs BEFORE DELETE ON orders and stops the delete. In SQLite, the body is: SELECT RAISE(ABORT, 'not allowed');","CREATE TRIGGER block_delete BEFORE DELETE ON orders BEGIN SELECT RAISE(ABORT,'not allowed'); END;",'CREATE TRIGGER name BEFORE DELETE ON orders BEGIN ... END;',{chk:"SELECT name,tbl_name,instr(upper(sql),'BEFORE DELETE')>0,instr(upper(sql),'RAISE')>0 FROM sqlite_master WHERE type='trigger'"}]],r:['PostgreSQL: triggers',PG+'triggers.html']},
+{id:'transactions',s:5,n:'Transactions',t:'All of it happens, or none of it',
+b:`<p>A transaction groups statements between <code>BEGIN</code> and <code>COMMIT</code>. <code>ROLLBACK</code> undoes everything since <code>BEGIN</code>. The guarantees are called <b>ACID</b>: atomic, consistent, isolated, durable.</p><p><b>Isolation levels</b> decide what concurrent transactions see, from weakest to strongest:</p><ul><li><b>Read committed</b>: only committed data, but a second read may differ. PostgreSQL's default</li><li><b>Repeatable read</b>: one stable snapshot. MySQL InnoDB's default</li><li><b>Serializable</b>: as if transactions ran one at a time; be ready to retry</li></ul>`,
+ex:`BEGIN;\nUPDATE products SET price = 0;\nSELECT 'inside' AS moment, SUM(price) AS total FROM products;\nROLLBACK;\nSELECT 'after rollback' AS moment, SUM(price) AS total FROM products;`,
+slip:`Reading a balance into your program and writing back a new number loses updates when two run at once. Do it in one statement (<code>SET stock = stock - 1 WHERE stock &gt; 0</code>) or lock the row with <code>SELECT ... FOR UPDATE</code>. Two transactions that lock rows in opposite order deadlock, so always lock in the same order.`,
+q:[['In one transaction, mark order 15 as delivered and order 16 as cancelled, then commit.',"BEGIN; UPDATE orders SET status='delivered' WHERE id=15; UPDATE orders SET status='cancelled' WHERE id=16; COMMIT;",'BEGIN; two UPDATEs; COMMIT;',{chk:'SELECT * FROM orders'}]],r:['PostgreSQL: transaction isolation',PG+'transaction-iso.html']},
+{id:'indexes',s:5,n:'Indexes',t:'Find rows without reading the whole table',
+b:`<p>An index is a sorted copy of some columns with pointers to the rows. The usual kind is a B-tree, which finds one value among millions in a few steps.</p><p>In a multi-column index, order matters. An index on <code>(customer_id, order_date)</code> helps queries on customer, or customer and date, but generally not date alone. It's like a phone book: sorted by surname, then first name. Put equality columns first and range columns after.</p><p>A <b>covering</b> index holds every column the query needs, so the table isn't touched.</p>`,
+ex:`EXPLAIN QUERY PLAN\nSELECT * FROM orders WHERE customer_id = 1 AND order_date >= '2026-03-01';\n\nCREATE INDEX idx_orders_cust_date ON orders (customer_id, order_date);\n\nEXPLAIN QUERY PLAN\nSELECT * FROM orders WHERE customer_id = 1 AND order_date >= '2026-03-01';`,
+slip:`Wrapping a column in a function, as in <code>WHERE LOWER(email) = ...</code>, or starting a pattern with <code>%</code> stops a normal index from being used. Every index also slows writes, so don't add one per column. PostgreSQL doesn't index foreign keys for you.`,
+q:[['Create an index named idx_orders_status on orders that suits: WHERE status = ? AND order_date > ?','CREATE INDEX idx_orders_status ON orders(status, order_date);','Equality column first, range column second.',{chk:"SELECT seqno,name FROM pragma_index_info('idx_orders_status')"}]],r:['Use The Index, Luke','https://use-the-index-luke.com/']},
+{id:'query-plans',s:5,n:'Query plans',t:'Read a plan, then fix the slow part',
+b:`<p>The optimiser turns your SQL into a plan. Ask to see it: <code>EXPLAIN QUERY PLAN</code> in SQLite, <code>EXPLAIN (ANALYZE, BUFFERS)</code> in PostgreSQL. ANALYZE actually runs the query.</p><ul><li><b>Scan</b> reads everything. Fine for small tables or when you need most rows</li><li><b>Search</b> or <b>index scan</b> jumps to the matching rows</li><li><b>Nested loop</b>: good when one side is small and the other is indexed</li><li><b>Hash join</b>: good for large, unsorted inputs</li><li><b>Merge join</b>: good when both sides are already sorted</li></ul><p>In PostgreSQL, compare estimated rows with actual rows. A big difference means stale statistics; run <code>ANALYZE</code>. Then fix the step that takes the most time, and measure again.</p>`,
+ex:`EXPLAIN QUERY PLAN\nSELECT c.name, COUNT(*)\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nWHERE c.city = 'Kolkata'\nGROUP BY c.id;`,
+slip:`An application that runs one query per row (the "N+1" problem) is slow however good each plan is. Fetch the rows with one join instead.`,
+q:[['This query can\'t use an index on order_date: SELECT id FROM orders WHERE strftime(\'%Y\', order_date) = \'2026\'. Write one with the same result that can.',"SELECT id FROM orders WHERE order_date>='2026-01-01' AND order_date<'2027-01-01';",'Compare the bare column with a range.',{ban:/strftime|substr|like/i,why:'The rows are right, but order_date is still wrapped in a function or pattern. Compare the bare column.'}]],r:['PostgreSQL: using EXPLAIN',PG+'using-explain.html']},
+{id:'scaling',s:5,n:'Scaling',t:'When one table gets too big',
+b:`<p><b>OLTP</b> systems handle many small reads and writes, such as placing orders. They favour normalised tables. <b>OLAP</b> systems answer large questions over history. They favour column storage and a <b>star schema</b>: one fact table of events surrounded by dimension tables such as product and date.</p><p>As data grows, try these roughly in order:</p><ol><li>Fix the query and its indexes</li><li><b>Denormalise</b>: store a summary so you don't recompute it</li><li><b>Partition</b>: split one table into pieces, often by month, so queries skip the rest</li><li><b>Replicate</b>: send reads to copies, which may lag slightly</li><li><b>Shard</b>: split rows across servers. Joins and transactions across shards get hard</li></ol>`,
+ex:`-- A summary table: fast to read, but you must keep it up to date\nCREATE TABLE monthly_sales AS\nSELECT strftime('%Y-%m', o.order_date) AS month, p.category,\n       SUM(oi.quantity * oi.unit_price) AS revenue\nFROM orders o\nJOIN order_items oi ON oi.order_id = o.id\nJOIN products p     ON p.id = oi.product_id\nWHERE o.status <> 'cancelled'\nGROUP BY month, p.category;\n\nSELECT * FROM monthly_sales WHERE month = '2026-03';`,
+slip:`Don't shard or denormalise first. Most slow systems are missing an index or running one query per row.`,
+q:[['Create a table named customer_stats from a query, with columns customer_id and order_count, counting every order per customer.','CREATE TABLE customer_stats AS SELECT customer_id, COUNT(*) AS order_count FROM orders GROUP BY customer_id;','CREATE TABLE name AS SELECT ...',{chk:'SELECT customer_id,order_count FROM customer_stats'}]],r:['PostgreSQL: table partitioning',PG+'ddl-partitioning.html']},
+{id:'theory-queries',s:6,n:'Theory: queries',t:'Query questions to answer aloud',
+b:`<p>Interviewers ask these to see whether you understand what you write. Say your answer aloud before you open the model answer. A good answer takes about 30 seconds: define it, give the difference, then one example.</p><p>The example shows a favourite trap: the same filter in <code>ON</code> and in <code>WHERE</code>.</p>`,
+ex:`SELECT 'filter in ON' AS version, COUNT(*) AS result_rows\nFROM customers c LEFT JOIN orders o\n  ON o.customer_id = c.id AND o.status = 'shipped'\nUNION ALL\nSELECT 'filter in WHERE', COUNT(*)\nFROM customers c LEFT JOIN orders o ON o.customer_id = c.id\nWHERE o.status = 'shipped';`,
+slip:`Reciting a definition without an example sounds memorised. Tie each answer to a table you've worked with.`,q:[],
+c:[['What is the difference between WHERE and HAVING?','WHERE filters rows before grouping. HAVING filters groups after, so it can use aggregates such as COUNT(*) > 5.'],
+['In what order does a query run?','FROM and JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY, LIMIT. That is the logical order; the optimiser may do the work differently if the result is the same.'],
+['Explain the types of join.','INNER keeps matches only. LEFT keeps all left rows, RIGHT all right rows, FULL all rows from both, with NULLs where there is no match. CROSS pairs every row with every row. A self join joins a table to itself.'],
+['In a LEFT JOIN, does it matter whether a filter is in ON or WHERE?','Yes, for the right table. In ON it limits what can match, and unmatched left rows stay. In WHERE it runs after the join and removes the NULL rows, so the query acts like an inner join.'],
+['UNION or UNION ALL?','UNION removes duplicates, which takes extra work. UNION ALL keeps everything and is faster. Use UNION ALL unless you need duplicates removed.'],
+['RANK, DENSE_RANK and ROW_NUMBER?','For 100, 100, 90: ROW_NUMBER gives 1, 2, 3; RANK gives 1, 1, 3; DENSE_RANK gives 1, 1, 2.'],
+['How does a window function differ from GROUP BY?','GROUP BY returns one row per group. A window function computes over related rows and keeps every row, so you can show a salary beside its department average.'],
+['COUNT(*), COUNT(column) or COUNT(DISTINCT column)?','COUNT(*) counts rows. COUNT(column) skips NULLs. COUNT(DISTINCT column) counts different non-NULL values. COUNT(1) is the same as COUNT(*).'],
+['What is NULL, and how do you compare with it?','It means unknown. NULL = NULL is unknown rather than true, so use IS NULL. Aggregates skip NULLs, apart from COUNT(*).'],
+['IN or EXISTS?','For IN and EXISTS, modern optimisers often produce the same plan. The difference that matters is the negative: NOT IN returns nothing if the list contains a NULL, so NOT EXISTS is safer.'],
+['What is a correlated subquery?','One that refers to the outer row, so logically it is evaluated for each outer row. It can be slow on large tables, and can often be rewritten as a join or window function.'],
+['CTE, subquery, view or temporary table?','A CTE and a subquery last for one statement; the CTE is named and can be reused in it. A view is a saved query stored in the database. A temporary table stores actual rows until the session ends, and can be indexed.'],
+['How do you find the second-highest salary?','Use DENSE_RANK over salary descending and keep rank 2, or MAX(salary) below the overall MAX. State how you treat ties, and what happens if there is no second value.'],
+['CHAR or VARCHAR?','CHAR(n) is fixed length and padded with spaces. VARCHAR(n) stores what you give it, up to n. VARCHAR is the usual choice.']],
+r:['PostgreSQL: queries',PG+'queries.html']},
+{id:'theory-databases',s:6,n:'Theory: databases',t:'Database questions to answer aloud',
+b:`<p>These test whether you can be trusted with a real database. When databases differ, say which one you mean. "In PostgreSQL..." is a stronger answer than a rule that's only true somewhere.</p><p>The example shows atomicity: the second statement breaks a rule, so you roll back and the first change disappears too.</p>`,
+ex:`BEGIN;\nUPDATE products SET price = 1 WHERE id = 1;\nINSERT OR IGNORE INTO products VALUES (1, 'Duplicate id', 'Home', 5);\nSELECT changes() AS rows_inserted;  -- 0: the key already exists\nROLLBACK;\nSELECT id, name, price FROM products WHERE id = 1;`,
+slip:`If you don't know, say so and reason from what you do know. Interviewers usually follow up, and a bluff falls apart on the second question.`,q:[],
+c:[['DELETE, TRUNCATE or DROP?','DELETE removes selected rows and can have a WHERE. TRUNCATE empties the table quickly without reading each row. DROP removes the table itself. Whether TRUNCATE can be rolled back depends on the database: yes in PostgreSQL and SQL Server, no in MySQL and Oracle.'],
+['Primary key or unique key?','Both stop duplicates. A table has one primary key, which cannot be NULL. It can have many unique keys, which usually allow NULL: several in PostgreSQL and MySQL, one in SQL Server.'],
+['What is a foreign key?','A column whose value must exist as a key in another table. It prevents orphans, such as an order for a customer who does not exist.'],
+['What are DDL, DML, DCL and TCL?','DDL defines structure (CREATE, ALTER, DROP). DML changes data (INSERT, UPDATE, DELETE). DCL controls access (GRANT, REVOKE). TCL controls transactions (COMMIT, ROLLBACK, SAVEPOINT).'],
+['Explain 1NF, 2NF and 3NF.','1NF: one value per cell. 2NF: also, every non-key column depends on the whole composite key. 3NF: also, no non-key column depends on another non-key column. BCNF is stricter: whatever determines another column must be a key.'],
+['When would you denormalise?','When reads far outnumber writes and a join or sum is too slow even with indexes. The cost is duplicated data you must keep in step.'],
+['What does ACID mean?','Atomicity: all or nothing. Consistency: constraints hold before and after. Isolation: concurrent transactions do not interfere, to the level you choose. Durability: committed data survives a crash.'],
+['Name the isolation problems and levels.','Dirty read: seeing uncommitted data. Non-repeatable read: a row changes between two reads. Phantom read: new rows appear. In the standard, read committed stops the first, repeatable read the first two, and serializable all three.'],
+['What is an index, and what does it cost?','A separate sorted structure, usually a B-tree, that finds rows without a full scan. It takes disk space and slows every insert, update and delete that touches it.'],
+['Clustered or non-clustered index?','A clustered index stores the table rows themselves in key order, so there can be only one. A non-clustered index is separate and points to the rows. MySQL InnoDB clusters on the primary key; SQL Server does by default. Ordinary PostgreSQL tables are not kept in index order.'],
+['Why might a query ignore an index?','The column is inside a function, the pattern starts with %, the types do not match, the first column of the index is not used, statistics are stale, or the query needs so many rows that a scan is cheaper.'],
+['How do you fix a slow query?','Read the plan with EXPLAIN ANALYZE and find the slowest step. Check estimated against actual rows. Then add or fix an index, filter earlier, select fewer columns or rewrite the join, and measure again.'],
+['What is a deadlock?','Two transactions each hold a lock the other needs. The database cancels one. Lock rows in a fixed order, keep transactions short, and retry the one that was cancelled.'],
+['View or materialized view?','A view stores only the query and runs it each time. A materialized view stores the result, so it reads fast but is stale until refreshed.'],
+['Stored procedure, function or trigger?','You run a procedure with CALL. A function returns a value inside a query. A trigger runs by itself when data changes.'],
+['How do you prevent SQL injection?','Pass values as parameters so they are never read as SQL. Check table and column names against a fixed list. Give the application account only the permissions it needs.'],
+['SQL or NoSQL?','SQL databases suit related data, constraints, transactions and varied queries. NoSQL covers document, key-value, wide-column and graph stores, chosen for flexible shape, simple access patterns or scale across many servers. Many systems use both.'],
+['What is an ORM, and when would you avoid one?','It maps tables to classes and rows to objects, so code such as SQLAlchemy or Django ORM writes the SQL. It speeds up everyday reads and writes. I would write SQL directly for complex reports, bulk loads or queries that need tuning, and I would watch for the N+1 problem.']],
+r:['PostgreSQL: concurrency control',PG+'mvcc.html']},
+{id:'interview-classics',s:6,n:'Classic problems',t:'Seven problems that keep coming back',
+b:`<p>Interviewers change the table names, but the patterns repeat. Name the pattern before you write:</p><ul><li><b>"More than once"</b>: GROUP BY with HAVING COUNT</li><li><b>"Nth highest"</b>: DENSE_RANK, or DISTINCT with OFFSET</li><li><b>"In both"</b>: INTERSECT, or two conditions in HAVING</li><li><b>"Every" or "never"</b>: HAVING a count of failures = 0, or NOT EXISTS</li><li><b>"Pairs"</b>: a self join with <code>&lt;</code></li><li><b>"In a row"</b>: LAG, or gaps and islands</li></ul>`,
+ex:`-- "Every": products never sold below their list price\nSELECT p.name\nFROM products p\nJOIN order_items oi ON oi.product_id = p.id\nGROUP BY p.id, p.name\nHAVING SUM(CASE WHEN oi.unit_price < p.price THEN 1 ELSE 0 END) = 0;`,
+slip:`For "every", decide what happens with no rows at all. A customer with no orders has technically had every order delivered. Ask the interviewer whether to include them.`,
+q:[['Show each city with more than one customer, and the number of customers.','SELECT city, COUNT(*) FROM customers GROUP BY city HAVING COUNT(*)>1;','"More than once" means GROUP BY and HAVING.'],
+['Show the third-highest distinct salary as one value, without a window function.','SELECT DISTINCT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 2;','Skip two distinct salaries.'],
+['Show the customer_id of everyone who ordered in both January and March 2026.',"SELECT customer_id FROM orders WHERE order_date>='2026-01-01' AND order_date<'2026-02-01' INTERSECT SELECT customer_id FROM orders WHERE order_date>='2026-03-01' AND order_date<'2026-04-01';",'Two queries and a set operation.'],
+['Show the names of customers who have ordered at least once and whose every order was delivered.',"SELECT c.name FROM customers c JOIN orders o ON o.customer_id=c.id GROUP BY c.id HAVING SUM(CASE WHEN o.status<>'delivered' THEN 1 ELSE 0 END)=0;",'Count the orders that were not delivered.'],
+['Show each pair of product ids bought in the same order, lower id first, with the number of orders they share.','SELECT a.product_id, b.product_id, COUNT(*) FROM order_items a JOIN order_items b ON a.order_id=b.order_id AND a.product_id<b.product_id GROUP BY 1,2;','Join order_items to itself on order_id.'],
+['Swap two values in one UPDATE: delivered orders become cancelled, and cancelled orders become delivered. Leave shipped orders alone.',"UPDATE orders SET status=CASE status WHEN 'delivered' THEN 'cancelled' ELSE 'delivered' END WHERE status IN ('delivered','cancelled');",'Two separate updates would undo each other. Use CASE.',{chk:'SELECT * FROM orders'}],
+["Delete every login except each customer's latest one.",'DELETE FROM logins WHERE login_date < (SELECT MAX(l.login_date) FROM logins l WHERE l.customer_id=logins.customer_id);','Compare each login_date with the MAX for that customer.',{chk:'SELECT * FROM logins'}]],r:['DataLemur: SQL interview questions','https://datalemur.com/questions']},
+{id:'interview',s:6,n:'Mixed practice',t:'Six problems in interview style',
+b:`<p>Work in this order: say what one result row represents, list the tables, predict the row count, then write. In an interview, say your assumptions aloud, especially about ties, NULLs and cancelled orders.</p><p>Aim for 10 minutes each without hints. The example finds customers who spent more than the average customer, which combines most of what you've learned.</p>`,
+ex:`WITH spend AS (\n  SELECT o.customer_id, SUM(oi.quantity * oi.unit_price) AS total\n  FROM orders o JOIN order_items oi ON oi.order_id = o.id\n  WHERE o.status <> 'cancelled'\n  GROUP BY o.customer_id\n)\nSELECT c.name, s.total\nFROM spend s JOIN customers c ON c.id = s.customer_id\nWHERE s.total > (SELECT AVG(total) FROM spend);`,
+slip:`Check your result against one customer by hand. A query that runs isn't necessarily a query that's right.`,
+q:[['Show names of customers who have bought from all three product categories. Count every order, whatever its status.','SELECT c.name FROM customers c JOIN orders o ON o.customer_id=c.id JOIN order_items oi ON oi.order_id=o.id JOIN products p ON p.id=oi.product_id GROUP BY c.id HAVING COUNT(DISTINCT p.category)=(SELECT COUNT(DISTINCT category) FROM products);','HAVING COUNT(DISTINCT category) = 3.'],
+['Show the cancellation rate per month as month (YYYY-MM) and percentage rounded to 1 decimal place.',"SELECT strftime('%Y-%m',order_date) m, ROUND(100.0*SUM(CASE WHEN status='cancelled' THEN 1 ELSE 0 END)/COUNT(*),1) FROM orders GROUP BY m;",'A conditional SUM divided by COUNT(*).'],
+['Show the median employee salary as one value.','SELECT salary FROM (SELECT salary, ROW_NUMBER() OVER(ORDER BY salary) n, COUNT(*) OVER() c FROM employees) WHERE n=(c+1)/2;','There are 9 employees, so it is the 5th in order.'],
+['Show department, name and the difference between each salary and the department average, rounded to a whole number.','SELECT department,name,ROUND(salary-AVG(salary) OVER(PARTITION BY department)) FROM employees;','AVG as a window function.'],
+["Show each customer's name and the product they bought the most units of. If tied, pick the lower product id. Count every order.",'WITH u AS (SELECT o.customer_id,oi.product_id,SUM(oi.quantity) q FROM orders o JOIN order_items oi ON oi.order_id=o.id GROUP BY 1,2), r AS (SELECT *,ROW_NUMBER() OVER(PARTITION BY customer_id ORDER BY q DESC,product_id) n FROM u) SELECT c.name,p.name FROM r JOIN customers c ON c.id=r.customer_id JOIN products p ON p.id=r.product_id WHERE n=1;','Sum units, then ROW_NUMBER with two sort columns.'],
+['Retention: of the customers whose first order was in January 2026, how many ordered again in March 2026? Show one number.',"WITH f AS (SELECT customer_id,MIN(order_date) d FROM orders GROUP BY customer_id) SELECT COUNT(DISTINCT o.customer_id) FROM f JOIN orders o ON o.customer_id=f.customer_id WHERE f.d>='2026-01-01' AND f.d<'2026-02-01' AND o.order_date>='2026-03-01' AND o.order_date<'2026-04-01';",'Find first orders in a CTE, then join back to orders.']],r:['LeetCode SQL 50','https://leetcode.com/studyplan/top-sql-50/']}
+];
+const DIA=[['Month of a date',"strftime('%Y-%m', d)","to_char(d, 'YYYY-MM')","DATE_FORMAT(d, '%Y-%m')"],['Add 7 days',"date(d, '+7 days')","d + INTERVAL '7 days'",'DATE_ADD(d, INTERVAL 7 DAY)'],['Join text','a || b','a || b','CONCAT(a, b)'],['Group into one string','GROUP_CONCAT(x)',"STRING_AGG(x, ',')",'GROUP_CONCAT(x)'],['Case-insensitive match','LIKE (ASCII letters)','ILIKE','LIKE (default collation)'],['Auto-numbered key','INTEGER PRIMARY KEY','GENERATED ALWAYS AS IDENTITY','AUTO_INCREMENT'],['Upsert','ON CONFLICT DO UPDATE','ON CONFLICT DO UPDATE','ON DUPLICATE KEY UPDATE'],['FULL JOIN','3.39 and later','Yes','No: use UNION'],['7 / 2','3','3','3.5000'],['See the plan','EXPLAIN QUERY PLAN','EXPLAIN ANALYZE','EXPLAIN ANALYZE']];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('up').hidden=!/\/sql\/(index\.html)?$/.test(location.pathname); // link back to the homepage, only inside the Learning site
+const KEY='sql-learning-map';let st={done:{},solved:{},draft:{},last:''};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const col=s=>`var(--l${s+1})`;
+
+// Database engine: loaded on first need, each run gets a fresh copy
+let eng;
+const engine=()=>eng||(eng=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/sql.js@1.13.0/dist/sql-asm.js';
+ s.onload=()=>initSqlJs().then(S=>{const d=new S.Database();d.exec(SEED);const bytes=d.export();d.close();ok(()=>{const x=new S.Database(bytes);x.exec('PRAGMA foreign_keys=ON');return x})}).catch(no);
+ s.onerror=()=>{eng=null;no(new Error("The database engine didn't load. Check your connection and run again."))};document.head.append(s)}));
+const tableHTML=r=>`<div class="scroll"><table><thead><tr>${r.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.values.slice(0,200).map(v=>`<tr>${v.map(x=>`<td>${x===null?'<i>NULL</i>':esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">${r.values.length} row${r.values.length===1?'':'s'}${r.values.length>200?', first 200 shown':''}</p>`;
+async function run(sql,out){
+ if(!sql.trim()){out.innerHTML='<p class="msg bad">Write a query first.</p>';return}
+ out.innerHTML='<p class="note">Loading the database engine, about 1.4 MB the first time…</p>';
+ try{const db=(await engine())();try{const r=db.exec(sql);out.innerHTML=r.map(tableHTML).join('')||'<p class="msg">Done. This statement returns no rows.</p>'}finally{db.close()}}
+ catch(e){out.innerHTML=`<p class="msg bad">${esc(e.message||e)}</p>`}}
+const norm=(vals,ord)=>{const a=vals.map(r=>JSON.stringify(r.map(v=>typeof v==='number'?Math.round(v*1e4)/1e4:v)));return ord?a:a.sort()};
+async function grade(sql,[,sol,,o={}]){
+ const mk=await engine(),res=q=>{const d=mk();try{const r=d.exec(q);if(!o.chk)return r[r.length-1];try{return d.exec(o.chk)[0]}catch(e){return}}finally{d.close()}};
+ const a=res(sql),b=res(sol);
+ if(!a)return o.chk?"The change didn't happen. Check the table or object name.":'Your query returned no rows.';
+ if(!o.chk){if(a.columns.length!==b.columns.length)return `Your result has ${a.columns.length} column${a.columns.length===1?'':'s'}; this needs ${b.columns.length}.`;
+  if(a.values.length!==b.values.length)return `Your result has ${a.values.length} row${a.values.length===1?'':'s'}; this needs ${b.values.length}.`}
+ if(norm(a.values,o.ord).join()!==norm(b.values,o.ord).join())return o.chk?"Close, but the database doesn't end up as asked.":o.ord&&norm(a.values).join()===norm(b.values).join()?'Right rows, wrong order. Check ORDER BY.':'Right shape, but some values differ. Check the column order and your conditions.';
+ if(o.ban&&o.ban.test(sql))return o.why;
+ return ''}
+
+function drawMap(){
+ const m=$('map'),W=m.clientWidth;if(!W)return;
+ const v=W<600;m.className=v?'v':'';let svg='',html='',seg=[],H;
+ const dot=(x,y,l)=>svg+=`<circle cx="${x}" cy="${y}" r="9" fill="${st.done[l.id]?'var(--ink)':'var(--bg)'}" stroke="var(--ink)" stroke-width="4"/>`;
+ const groups=STAGES.map((_,s)=>L.filter(l=>l.s===s));
+ if(v){let y=10;const pts=[];groups.forEach((g,s)=>{const x=s%2?36:14;html+=`<b style="left:${x+30}px;top:${y}px">${STAGES[s]}</b>`;y+=50;const y0=y-34;
+   g.forEach(l=>{pts.push([x,y,l]);html+=`<a href="#${l.id}" style="left:${x-10}px;top:${y-22}px;right:0">${esc(l.n)}</a>`;y+=44});seg.push([x,y0,y-22]);y+=12});H=y;
+  seg.forEach(([x,a,b],s)=>{const n=seg[s+1];svg+=`<path d="M${x} ${a}V${b}${n?`L${n[0]} ${b+Math.abs(n[0]-x)}V${n[1]}`:''}" fill="none" stroke="${col(s)}" stroke-width="12" stroke-linejoin="round"/>`});pts.forEach(p=>dot(...p));
+ }else{const R=116,k=26;H=R*STAGES.length+4;groups.forEach((g,s)=>{const y=40+s*R,rev=s%2,pad=66,step=(W-2*pad-k)/(g.length-1);
+   const X=i=>rev?W-pad-k/2-i*step:pad+k/2+i*step,x0=rev?W-k:0+k,x1=rev?k:W-k;
+   const edge=rev?4:W-4,n=s<STAGES.length-1;
+   svg+=`<path d="M${s?x0:X(0)} ${y}H${n?x1:X(g.length-1)}${n?`L${edge} ${y+k-4}V${y+R-k+4}L${x1} ${y+R}`:''}" fill="none" stroke="${col(s)}" stroke-width="12" stroke-linejoin="round"/>`;
+   seg.push([g,X,y]);html+=`<b style="top:${y-36}px;${rev?'right':'left'}:${k+6}px">${STAGES[s]}</b>`;
+   const w=Math.min(step,100);g.forEach((l,i)=>html+=`<a href="#${l.id}" style="left:${X(i)-w/2}px;top:${y-14}px;width:${w}px">${esc(l.n)}</a>`)});
+  seg.forEach(([g,X,y])=>g.forEach((l,i)=>dot(X(i),y,l)))}
+ m.style.height=H+'px';m.innerHTML=`<svg aria-hidden="true">${svg}</svg>${html}`;
+ const d=L.filter(l=>st.done[l.id]).length;$('count').textContent=d?`${d} of ${L.length} stops done`:`${L.length} stops, none done yet`;
+ const nx=L.find(l=>l.id===st.last&&!st.done[l.id])||L.find(l=>!st.done[l.id])||L[L.length-1];$('cont').textContent=(d||st.last?'Continue: ':'Start with ')+nx.n;$('cont').onclick=()=>location.hash=nx.id}
+
+function show(l){
+ st.last=l.id;save();const i=L.indexOf(l),pr=L[i-1],nx=L[i+1];
+ $('lesson').style.setProperty('--line',col(l.s));$('jump').value=l.id;
+ $('view').innerHTML=`<p style="margin:0 0 6px;font-weight:600">${STAGES[l.s]}</p><h1>${esc(l.t)}</h1>
+ <div class="two"><div>${l.b}<div class="slip"><h3>Where people slip</h3><p>${l.slip}</p></div><p>Read next: <a href="${l.r[1]}">${esc(l.r[0])}</a></p></div>
+ <div><h3><label for="ex">Live example. Edit it and run again</label></h3><textarea id="ex" spellcheck="false" rows="${l.ex.split('\n').length+1}">${esc(l.ex)}</textarea>
+ <div class="row"><button class="go" id="exrun">Run</button><button id="exreset">Reset</button><button id="excopy">Copy</button></div><div class="out" id="exout" aria-live="polite"></div></div></div>
+ ${l.c?`<h2 style="margin-top:36px">Say it aloud, then open the answer</h2><p id="known"></p>${l.c.map((c,n)=>`<details class="card"><summary>${esc(c[0])}</summary><p>${esc(c[1])}</p><button data-c="${n}"></button></details>`).join('')}`:''}${l.q.length?'<h2 style="margin-top:36px">Practice</h2>':''}${l.q.map((q,n)=>`<div class="task"><label for="t${n}">${esc(q[0])}</label><textarea id="t${n}" data-n="${n}" spellcheck="false" rows="4">${esc(st.draft[l.id+n]||'')}</textarea>
+ <div class="row"><button class="go" data-a="check" data-n="${n}">Check</button><button data-a="run" data-n="${n}">Run only</button><button data-a="hint" data-n="${n}">Hint</button><button data-a="sol" data-n="${n}">Show answer</button></div>
+ <div id="h${n}"></div><div class="msg" id="m${n}" aria-live="polite">${st.solved[l.id+n]?'<span class="ok">Solved</span>':''}</div><div class="out" id="o${n}"></div></div>`).join('')}
+ <div class="nav"><button id="mark"></button><span class="row" style="margin:0">${pr?`<button id="prev">Back: ${esc(pr.n)}</button>`:''}${nx?`<button class="go" id="next">Next: ${esc(nx.n)}</button>`:''}</span></div>`;
+ const mark=()=>$('mark').textContent=st.done[l.id]?'Done. Mark as not done':'Mark this stop done';mark();
+ $('mark').onclick=()=>{st.done[l.id]?delete st.done[l.id]:st.done[l.id]=1;save();mark()};
+ if(pr)$('prev').onclick=()=>location.hash=pr.id;if(nx)$('next').onclick=()=>location.hash=nx.id;
+ const go=()=>run($('ex').value,$('exout'));$('exrun').onclick=go;$('exreset').onclick=()=>{$('ex').value=l.ex;go()};
+ $('excopy').onclick=async e=>{try{await navigator.clipboard.writeText($('ex').value);e.target.textContent='Copied'}catch(_){$('ex').select();e.target.textContent='Press Ctrl+C'}};
+ const check=async n=>{const k=l.id+n,sql=$('t'+n).value,m=$('m'+n);if(!sql.trim()){m.innerHTML='<span class="bad">Write a query first.</span>';return}
+  await run(sql,$('o'+n));if(!$('m'+n)||$('view').dataset.id!==l.id)return;let e;try{e=await grade(sql,l.q[n])}catch(x){m.textContent='';return}
+  m.innerHTML=e?`<span class="bad">${esc(e)}</span>`:'<span class="ok">Correct</span>';
+  if(!e){st.solved[k]=1;if(l.q.every((_,j)=>st.solved[l.id+j]))st.done[l.id]=1;save();mark()}};
+ $('view').dataset.id=l.id;
+ const cards=()=>{if(!l.c)return;let k=0;document.querySelectorAll('[data-c]').forEach(b=>{const y=st.solved[l.id+'c'+b.dataset.c];k+=y?1:0;b.textContent=y?'Known. Practise again':'I knew this';b.parentNode.classList.toggle('known',!!y)});$('known').textContent=`${k} of ${l.c.length} known`;return k===l.c.length};cards();
+ $('view').onclick=e=>{const cb=e.target.closest('[data-c]');if(cb){const k=l.id+'c'+cb.dataset.c;if(st.solved[k])delete st.solved[k];else{st.solved[k]=1;cb.parentNode.open=false}if(cards())st.done[l.id]=1;save();mark();return}
+  const b=e.target.closest('[data-a]');if(!b)return;const n=+b.dataset.n,a=b.dataset.a,q=l.q[n];
+  if(a==='check')check(n);if(a==='run'){$('m'+n).textContent='';run($('t'+n).value,$('o'+n))}
+  if(a==='hint')$('h'+n).innerHTML=`<p>${esc(q[2])}</p>`;if(a==='sol')$('h'+n).innerHTML=`<p>One way to write it. Close this lesson, then try it again from memory tomorrow.</p><pre><code>${esc(q[1].replace(/\s+(FROM|WHERE|GROUP BY|HAVING|ORDER BY|LEFT JOIN|JOIN|UNION ALL|INTERSECT|LIMIT)\b/g,'\n$1').replace(/\nLEFT\nJOIN/g,'\nLEFT JOIN'))}</code></pre>`};
+ $('view').oninput=e=>{if(e.target.dataset.n){st.draft[l.id+e.target.dataset.n]=e.target.value;save()}};
+ $('view').onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();e.target.id==='ex'?go():e.target.dataset.n&&check(+e.target.dataset.n)}};
+ go()}
+
+async function schema(){if($('sch').innerHTML)return;$('sch').textContent='Loading…';try{const d=(await engine())();$('sch').innerHTML=['customers','products','orders','order_items','employees','logins'].map(t=>`<div><h3>${t}</h3>${tableHTML(d.exec('SELECT * FROM '+t)[0])}</div>`).join('');d.close()}catch(e){$('sch').textContent=''}}
+$('schema').ontoggle=e=>e.target.open&&schema();
+$('dia').innerHTML=DIA.map(r=>`<tr><th>${esc(r[0])}</th>${r.slice(1).map(c=>`<td>${/[A-Z(|]{2}|\(/.test(c)?`<code>${esc(c)}</code>`:esc(c)}</td>`).join('')}</tr>`).join('');
+$('jump').innerHTML=STAGES.map((s,i)=>`<optgroup label="${s}">${L.filter(l=>l.s===i).map(l=>`<option value="${l.id}">${esc(l.n)}</option>`).join('')}</optgroup>`).join('');
+$('jump').onchange=e=>location.hash=e.target.value;
+const route=()=>{const l=L.find(x=>x.id===location.hash.slice(1));$('home').hidden=!!l;$('lesson').hidden=!l;if(l){show(l);scrollTo(0,0)}else{drawMap();location.hash.length>1&&$(location.hash.slice(1))?.scrollIntoView();if(location.hash==='#map')scrollTo(0,0)}};
+const start=d=>{if(d&&d.draft)st=d;route();addEventListener('hashchange',route);const ro=new ResizeObserver(()=>$('home').hidden||drawMap());ro.observe($('home'))};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>

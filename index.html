@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Learning</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f2f3f5);--mute:light-dark(#555,#adb3bd);--blue:light-dark(#0a4fe0,#7aa7ff);--l1:light-dark(#e6261f,#ff5a50);--l2:light-dark(#0a5cff,#5c93ff);--l3:#ffb400;--l4:light-dark(#00a05a,#22c07a);--l5:light-dark(#d6307f,#ff6bab);--l6:light-dark(#008a9a,#2cc3d4)}
+*,*::before{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:clamp(28px,6vw,72px) max(5vw,16px)}
+h1{font-size:clamp(40px,7vw,64px);line-height:1.05;font-weight:800;margin:0 0 .2em}h2{font-size:clamp(30px,4vw,42px);line-height:1.1;font-weight:800;margin:0}
+p{margin:0;max-width:62ch}#sum{color:var(--mute)}
+article{margin-top:clamp(40px,6vw,64px)}
+.head{display:flex;flex-wrap:wrap;gap:14px 32px;justify-content:space-between;align-items:end}.head p{margin-top:6px}
+.go{flex:none;display:inline-flex;align-items:center;min-height:48px;padding:10px 24px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}.go:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+ol{list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:26px 0 12px;padding:0;border-top:12px solid var(--c)}
+li{position:relative;padding:20px 8px 0 0;font-size:15px;font-weight:600;line-height:1.25}
+li::before{content:"";position:absolute;top:-19px;left:0;width:26px;height:26px;border:5px solid var(--ink);border-radius:50%;background:var(--bg)}
+.meta{color:var(--mute);font-size:15px}
+@media(max-width:700px){ol{grid-auto-flow:row;border-top:0;border-left:12px solid var(--c);margin-left:7px}li{padding:9px 0 9px 24px;font-size:16px}li::before{top:7px;left:-19px}}
+</style></head><body>
+<main>
+<h1>Learning</h1><p id="sum"></p>
+<div id="list"></div>
+<noscript><p><a href="sql/index.html">SQL</a></p></noscript>
+</main>
+<script src="topics.js"></script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const saved=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return {}}};
+const draw=()=>{
+ const T=window.TOPICS||[];
+ document.getElementById('sum').textContent=`${T.length} topic${T.length===1?'':'s'} so far. Pick a line and carry on from your last stop.`;
+ document.getElementById('list').innerHTML=T.map((t,i)=>{
+  const s=t.progressKey?saved(t.progressKey):{},done=Object.keys(s.done||{}).length;
+  const when=new Date(t.added+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'long',year:'numeric'});
+  return `<article style="--c:var(--l${i%6+1})"><div class="head"><div><h2>${esc(t.title)}</h2><p>${esc(t.about)}</p></div>
+  <a class="go" href="${esc(t.path)}${s.last?'#'+esc(s.last):''}">${s.last?'Continue':'Start'} ${esc(t.title)}</a></div>
+  <ol>${(t.stages||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+  <p class="meta">${t.progressKey?`${done} of ${t.lessons} lessons done`:`${t.lessons} lessons`}. Added ${esc(when)}.</p></article>`}).join('')};
+draw();addEventListener('pageshow',draw); // refresh progress when you come back
+}
+</script></body></html>
